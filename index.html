@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOG — Особистий кабінет</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wog-green: #00943E;
+    --wog-green-dark: #007A33;
+    --wog-green-light: #e6f5ec;
+    --wog-white: #ffffff;
+    --wog-bg: #f4f5f7;
+    --wog-text: #2c2c2c;
+    --wog-text-light: #6b7280;
+    --wog-border: #e5e7eb;
+    --wog-card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --wog-radius: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--wog-bg); color: var(--wog-text); min-height: 100vh; }
+  .page { display: none; } .page.active { display: block; }
+
+  /* HEADER */
+  .header { background: var(--wog-white); border-bottom: 1px solid var(--wog-border); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .header-left { display: flex; align-items: center; gap: 32px; }
+  .logo { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .logo svg { width: 40px; height: 40px; }
+  .nav { display: flex; gap: 24px; }
+  .nav a { text-decoration: none; color: var(--wog-text); font-size: 14px; font-weight: 500; padding: 4px 0; transition: color 0.2s; cursor: pointer; }
+  .nav a:hover, .nav a.active { color: var(--wog-green); }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .search-box { display: flex; align-items: center; border: 1px solid var(--wog-border); border-radius: 6px; padding: 6px 12px; gap: 8px; font-size: 13px; color: var(--wog-text-light); cursor: pointer; transition: border-color 0.2s; }
+  .search-box:hover { border-color: var(--wog-green); }
+  .search-box svg { width: 16px; height: 16px; stroke: var(--wog-text-light); }
+  .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: none; background: none; cursor: pointer; border-radius: 50%; transition: background 0.2s; color: var(--wog-text); }
+  .icon-btn:hover { background: var(--wog-bg); }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--wog-green) 0%, var(--wog-green-dark) 60%, #005a22 100%); color: white; padding: 48px 56px; margin: 24px 40px; border-radius: 16px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 320px; height: 320px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 80 Q30 30 80 30 L80 80 Z' fill='rgba(255,255,255,0.07)'/%3E%3Cpath d='M90 80 Q90 30 140 30 L140 80 Z' fill='rgba(255,255,255,0.07)'/%3E%3Cpath d='M30 140 Q30 90 80 90 L80 140 Z' fill='rgba(255,255,255,0.07)'/%3E%3Cpath d='M90 140 Q90 90 140 90 L140 140 Z' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E") no-repeat center; background-size: contain; opacity: 0.8; }
+  .hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .hero p { font-size: 15px; line-height: 1.6; opacity: 0.9; max-width: 600px; margin-bottom: 8px; }
+  .hero-btn { display: inline-block; margin-top: 20px; padding: 10px 24px; background: var(--wog-white); color: var(--wog-green); border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; font-family: inherit; }
+  .hero-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+  .main { padding: 0 40px 40px; }
+
+  /* CARDS */
+  .section-card { background: var(--wog-white); border-radius: var(--wog-radius); box-shadow: var(--wog-card-shadow); padding: 24px; margin-bottom: 24px; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--wog-text); }
+  .settings-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; transition: background 0.2s; color: var(--wog-text-light); }
+  .settings-icon:hover { background: var(--wog-bg); }
+
+  /* BALANCE GRID */
+  .balance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .balance-card { border: 1px solid var(--wog-border); border-radius: var(--wog-radius); padding: 20px; transition: border-color 0.2s; cursor: pointer; }
+  .balance-card:hover { border-color: var(--wog-green); }
+  .balance-card.active { border: 2px solid var(--wog-green); background: var(--wog-green-light); }
+  .balance-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .balance-card-title { font-size: 14px; font-weight: 600; color: var(--wog-text); display: flex; align-items: center; gap: 6px; }
+  .balance-card.active .balance-card-title { color: var(--wog-green-dark); }
+  .arrow-icon { color: var(--wog-green); font-size: 18px; }
+  .balance-card hr { border: none; border-top: 1px solid var(--wog-border); margin-bottom: 14px; }
+  .balance-card.active hr { border-color: rgba(0,148,62,0.2); }
+  .balance-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px; }
+  .balance-label { color: var(--wog-text); }
+  .balance-label.fuel { color: var(--wog-green); }
+  .balance-value { font-weight: 600; }
+
+  /* TOOLTIP */
+  .info-tooltip-wrap { position: relative; display: inline-flex; align-items: center; }
+  .info-tooltip-icon { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--wog-text-light); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--wog-text-light); cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .info-tooltip-icon:hover { border-color: var(--wog-green); color: var(--wog-green); }
+  .info-tooltip-bubble { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--wog-text); color: white; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; width: 240px; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.15); font-weight: 400; }
+  .info-tooltip-bubble::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--wog-text); }
+  .info-tooltip-wrap:hover .info-tooltip-bubble { display: block; }
+
+  /* INFO GRID */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .info-card { background: var(--wog-white); border-radius: var(--wog-radius); box-shadow: var(--wog-card-shadow); padding: 24px; }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--wog-border); font-size: 14px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--wog-text-light); }
+  .info-value { font-weight: 600; color: var(--wog-text); display: flex; align-items: center; gap: 6px; }
+  .copy-icon { width: 16px; height: 16px; color: var(--wog-green); cursor: pointer; }
+  .manager-card-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--wog-text); }
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; color: var(--wog-text-light); font-size: 14px; }
+  .empty-state svg { width: 48px; height: 48px; color: var(--wog-border); margin-bottom: 12px; }
+
+  /* TRANSACTION */
+  .transaction-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .transaction-title { font-size: 16px; font-weight: 600; }
+  .btn-outline { padding: 8px 20px; border: 1px solid var(--wog-green); color: var(--wog-green); background: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s; }
+  .btn-outline:hover { background: var(--wog-green); color: white; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; padding: 10px 12px; color: var(--wog-text-light); font-weight: 500; border-bottom: 1px solid var(--wog-border); white-space: nowrap; }
+  tbody td { padding: 14px 12px; border-bottom: 1px solid var(--wog-border); color: var(--wog-text); }
+  tbody td:last-child { font-weight: 700; text-align: right; }
+  .e-check-link { color: var(--wog-green); text-decoration: underline; font-size: 12px; cursor: pointer; }
+
+  /* QUICK ACTIONS */
+  .quick-title { font-size: 16px; font-weight: 600; margin: 32px 0 16px; color: var(--wog-text); }
+  .quick-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+  .quick-card { width: 130px; height: 120px; background: var(--wog-green); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: white; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; }
+  .quick-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,148,62,0.3); }
+  .quick-card svg { width: 32px; height: 32px; }
+  .quick-card span { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.3; padding: 0 8px; }
+
+  /* FOOTER */
+  .footer { background: var(--wog-white); border-top: 1px solid var(--wog-border); padding: 32px 40px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .footer-links { display: flex; flex-direction: column; gap: 14px; }
+  .footer-link { display: flex; align-items: center; gap: 8px; color: var(--wog-green); text-decoration: none; font-size: 14px; font-weight: 500; transition: opacity 0.2s; }
+  .footer-link:hover { opacity: 0.7; }
+  .footer-link svg { width: 18px; height: 18px; }
+  .footer-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+  .footer-copy { font-size: 13px; color: var(--wog-text-light); }
+  .lang-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--wog-text-light); }
+  .lang-btn { padding: 4px 12px; border: 1px solid var(--wog-green); border-radius: 4px; background: none; color: var(--wog-green); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+  /* BREADCRUMBS */
+  .breadcrumbs { padding: 20px 40px; font-size: 14px; color: var(--wog-text-light); background: var(--wog-white); border-bottom: 1px solid var(--wog-border); }
+  .breadcrumbs a { color: var(--wog-text-light); text-decoration: none; cursor: pointer; }
+  .breadcrumbs a:hover { color: var(--wog-green); }
+  .breadcrumbs span.current { color: var(--wog-text); font-weight: 600; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; margin: 24px 40px 0; flex-wrap: wrap; }
+  .tab { padding: 10px 24px; border: 1px solid var(--wog-border); background: var(--wog-white); font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; color: var(--wog-text); transition: all 0.2s; border-radius: 6px 6px 0 0; margin-right: -1px; text-decoration: none; display: inline-block; }
+  .tab:hover { color: var(--wog-green); }
+  .tab.active { border-color: var(--wog-green); color: var(--wog-green); border-bottom-color: transparent; position: relative; z-index: 2; }
+
+  /* ACCOUNT INFO BAR */
+  .account-info-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--wog-white); margin: 0 40px; border: 1px solid var(--wog-border); border-top: none; border-radius: 0 0 var(--wog-radius) var(--wog-radius); padding: 24px 0; }
+  .account-info-item { text-align: center; padding: 0 24px; border-right: 1px solid var(--wog-border); }
+  .account-info-item:last-child { border-right: none; }
+  .account-info-item .label { font-size: 13px; color: var(--wog-text-light); margin-bottom: 6px; }
+  .account-info-item .value { font-size: 18px; font-weight: 700; color: var(--wog-text); }
+
+  /* BALANCE TABLE SECTION */
+  .balance-table-section { margin: 24px 40px; background: var(--wog-white); border-radius: var(--wog-radius); box-shadow: var(--wog-card-shadow); padding: 24px; }
+  .balance-table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .balance-table-title { font-size: 16px; font-weight: 600; }
+
+  /* FINANCING TERMS (card style like screenshot 3) */
+  .financing-card { margin: 24px 40px; background: var(--wog-white); border-radius: 16px; box-shadow: var(--wog-card-shadow); padding: 28px 32px; }
+  .financing-card-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; color: var(--wog-text); }
+  .financing-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--wog-bg); }
+  .financing-row:last-child { border-bottom: none; }
+  .financing-row-left { display: flex; align-items: center; gap: 12px; }
+  .financing-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .financing-icon.blue { background: #eef4ff; color: #3b82f6; }
+  .financing-icon.orange { background: #fff7ed; color: #f97316; }
+  .financing-icon.green-i { background: var(--wog-green-light); color: var(--wog-green); }
+  .financing-row-label { font-size: 14px; color: var(--wog-text); }
+  .financing-row-value { font-size: 16px; font-weight: 700; color: var(--wog-text); }
+
+  /* INLINE FINANCING TERMS (transfer page, conditional) */
+  .financing-terms-inline { margin-top: 20px; padding: 20px; background: var(--wog-green-light); border-radius: var(--wog-radius); border: 1px solid rgba(0,148,62,0.15); display: none; }
+  .financing-terms-inline.visible { display: block; }
+  .fti-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: var(--wog-green-dark); }
+  .fti-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .fti-item { text-align: center; }
+  .fti-item .ft-label { font-size: 11px; color: var(--wog-text-light); margin-bottom: 3px; }
+  .fti-item .ft-value { font-size: 14px; font-weight: 700; color: var(--wog-green-dark); }
+
+  /* DROPDOWN */
+  .dropdown-wrap { position: relative; display: inline-block; }
+  .dropdown-btn { padding: 10px 20px; background: var(--wog-green); color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 8px; transition: background 0.2s; }
+  .dropdown-btn:hover { background: var(--wog-green-dark); }
+  .dropdown-btn svg { width: 16px; height: 16px; transition: transform 0.2s; }
+  .dropdown-btn.open svg { transform: rotate(180deg); }
+  .dropdown-menu { display: none; position: absolute; top: calc(100% + 4px); right: 0; background: var(--wog-white); border: 1px solid var(--wog-border); border-radius: var(--wog-radius); box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 220px; z-index: 50; overflow: hidden; }
+  .dropdown-menu.open { display: block; }
+  .dropdown-menu a { display: block; padding: 14px 20px; font-size: 14px; color: var(--wog-text); text-decoration: none; transition: background 0.15s; cursor: pointer; }
+  .dropdown-menu a:hover { background: var(--wog-bg); }
+
+  /* TRANSFER FORM */
+  .transfer-section { margin: 0 40px 24px; }
+  .transfer-form-card { background: var(--wog-white); border-radius: 0 0 var(--wog-radius) var(--wog-radius); box-shadow: var(--wog-card-shadow); padding: 32px; border-top: 1px solid var(--wog-border); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--wog-text); margin-bottom: 8px; }
+  .form-select { width: 100%; padding: 10px 14px; border: 1px solid var(--wog-border); border-radius: 6px; font-size: 14px; font-family: inherit; color: var(--wog-text); background: var(--wog-white); cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .form-select:focus { outline: none; border-color: var(--wog-green); }
+  .form-input { width: 100%; padding: 10px 14px; border: 1px solid var(--wog-border); border-radius: 6px; font-size: 14px; font-family: inherit; color: var(--wog-text); }
+  .form-input:focus { outline: none; border-color: var(--wog-green); }
+  .form-input::placeholder { color: var(--wog-text-light); }
+  .balance-hint { font-size: 13px; color: var(--wog-green); margin-top: 8px; font-weight: 500; }
+  .btn-green { padding: 12px 32px; background: var(--wog-green); color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn-green:hover { background: var(--wog-green-dark); }
+
+  /* TRANSFER FOOTER */
+  .transfer-footer { margin: 0 40px 40px; background: var(--wog-white); border-radius: var(--wog-radius); padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--wog-card-shadow); }
+  .transfer-footer-links { display: flex; flex-direction: column; gap: 8px; }
+  .transfer-footer-links a { color: var(--wog-green); font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .transfer-footer-links a:hover { text-decoration: underline; }
+  .payment-icons { display: flex; gap: 12px; align-items: center; }
+  .payment-icon { height: 32px; padding: 4px 10px; background: white; border-radius: 4px; font-weight: 800; font-size: 14px; display: flex; align-items: center; border: 1px solid var(--wog-border); }
+
+  /* INVOICES TABLE */
+  .invoices-section { margin: 0 40px 24px; }
+  .invoices-card { background: var(--wog-white); border-radius: 0 0 var(--wog-radius) var(--wog-radius); box-shadow: var(--wog-card-shadow); padding: 32px; border-top: 1px solid var(--wog-border); }
+  .invoices-header { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+  .download-icon { color: var(--wog-green); cursor: pointer; }
+  .pagination { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 13px; color: var(--wog-text-light); }
+  .page-num { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--wog-green); border-radius: 4px; color: var(--wog-green); font-weight: 600; font-size: 13px; }
+  .page-arrow { cursor: pointer; color: var(--wog-text-light); font-size: 16px; }
+  .per-page { padding: 4px 8px; border: 1px solid var(--wog-border); border-radius: 4px; font-size: 13px; color: var(--wog-text-light); margin-left: 16px; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--wog-white); border-radius: 16px; padding: 40px; max-width: 520px; width: 90%; position: relative; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.2); animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: none; background: none; cursor: pointer; color: var(--wog-text-light); display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: background 0.2s; }
+  .modal-close:hover { background: var(--wog-bg); }
+  .modal-close svg { width: 20px; height: 20px; }
+  .modal-icon { width: 64px; height: 64px; background: var(--wog-green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .modal-icon svg { width: 32px; height: 32px; color: var(--wog-green); }
+  .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--wog-text); }
+  .modal-text { font-size: 14px; color: var(--wog-text-light); line-height: 1.6; margin-bottom: 24px; }
+  .modal-btn { padding: 12px 32px; background: var(--wog-green); color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; transition: background 0.2s; }
+  .modal-btn:hover { background: var(--wog-green-dark); }
+
+  /* INVOICE CREATE MODAL */
+  .modal-form { text-align: left; }
+  .modal-form-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; }
+  .modal-form .form-group { margin-bottom: 16px; }
+  .modal-form .form-group label { font-size: 13px; font-weight: 600; color: var(--wog-text); margin-bottom: 6px; display: block; }
+  .modal-form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+  .btn-cancel { padding: 10px 24px; border: 1px solid var(--wog-green); color: var(--wog-green); background: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn-cancel:hover { background: var(--wog-green-light); }
+
+  /* EDILO TERMS IN MODAL */
+  .edilo-terms { margin-top: 16px; padding: 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--wog-radius); display: none; }
+  .edilo-terms.visible { display: block; }
+  .edilo-terms-title { font-size: 12px; font-weight: 700; color: #92400e; margin-bottom: 8px; }
+  .edilo-terms-list { font-size: 12px; color: #78350f; line-height: 1.8; }
+
+  @media (max-width: 1024px) {
+    .balance-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: 1fr; }
+    .hero { margin: 16px 20px; padding: 32px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .fti-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .balance-grid { grid-template-columns: 1fr; }
+    .nav { display: none; }
+    .quick-grid { justify-content: center; }
+    .hero h1 { font-size: 24px; }
+    .account-info-bar { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo" onclick="showPage('dashboard')"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#00943E"/><path d="M8 28L14 12h3l3 10 3-10h3l6 16h-3.5l-4-12-3.5 12h-2.5l-3.5-12-4 12H8z" fill="white"/></svg></div>
+    <nav class="nav">
+      <a onclick="showPage('dashboard')" class="active">Рахунки</a><a>Картки</a><a>АЗК</a><a>Звітність</a><a>Транзакції</a><a>ЕДО</a><a>FAQ</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <div class="search-box">Пошук по номеру картки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+    <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+  </div>
+</header>
+
+<!-- ═══════════ PAGE 1: DASHBOARD ═══════════ -->
+<div id="page-dashboard" class="page active">
+<section class="hero">
+  <h1>Вітаємо в оновленому кабінеті</h1>
+  <p>Ознайомтесь із оновленнями та дізнайтесь, як зручно працювати в новому кабінеті.</p>
+  <p>Відповіді на найчастіші запитання, корисні підказки та інструкції — усе це в нашому розділі FAQ.</p>
+  <a href="#" class="hero-btn">Переглянути FAQ</a>
+</section>
+<main class="main">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Розподіл балансів по рахунках:</div>
+      <div class="settings-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+    </div>
+    <div class="balance-grid">
+      <div class="balance-card active">
+        <div class="balance-card-header"><div class="balance-card-title">Зведений баланс усіх рахунків</div></div><hr>
+        <div class="balance-row"><span class="balance-label">Гаманець Гривні</span><span class="balance-value">1 380.10</span></div>
+        <div class="balance-row"><span class="balance-label fuel">А-95</span><span class="balance-value">65.00</span></div>
+        <div class="balance-row"><span class="balance-label fuel">Дизельне пальне</span><span class="balance-value">85.00</span></div>
+      </div>
+      <div class="balance-card">
+        <div class="balance-card-header"><div class="balance-card-title">Нерозподілені ресурси</div><span class="arrow-icon">→</span></div><hr>
+        <div class="balance-row"><span class="balance-label">Гаманець Гривні</span><span class="balance-value">950.00</span></div>
+        <div class="balance-row"><span class="balance-label fuel">А-95</span><span class="balance-value">35.00</span></div>
+        <div class="balance-row"><span class="balance-label fuel">Дизельне пальне</span><span class="balance-value">85.00</span></div>
+      </div>
+      <div class="balance-card">
+        <div class="balance-card-header"><div class="balance-card-title">Лімітний (грн)</div><span class="arrow-icon">→</span></div><hr>
+        <div class="balance-row"><span class="balance-label">Гаманець Гривні</span><span class="balance-value">330.10</span></div>
+      </div>
+      <div class="balance-card" onclick="showPage('credit-limit')">
+        <div class="balance-card-header">
+          <div class="balance-card-title">Кредитний ліміт
+            <span class="info-tooltip-wrap" onclick="event.stopPropagation()"><span class="info-tooltip-icon">і</span><span class="info-tooltip-bubble">Поповнюйте паливну картку з відтермінуванням оплати до 90 днів миттєво.</span></span>
+          </div><span class="arrow-icon">→</span>
+        </div><hr>
+        <div class="balance-row"><span class="balance-label">Доступний ліміт, грн</span><span class="balance-value">400 000</span></div>
+        <div class="balance-row"><span class="balance-label">Використаний, грн</span><span class="balance-value">100 000</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-row"><span class="info-label">Контрагент</span><span class="info-value" style="font-weight:700;">Товариство з обмеженою відповідальністю "Тест"</span></div>
+      <div class="info-row"><span class="info-label">Код ЄДРПОУ (ДРФО)</span><span class="info-value">77777777 <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span></div>
+      <div class="info-row"><span class="info-label">Статус</span><span class="info-value">Активний</span></div>
+      <div class="info-row"><span class="info-label">Залишок</span><span class="info-value">1 380.10</span></div>
+      <div class="info-row"><span class="info-label">Доступний кредитний ліміт</span><span class="info-value">400 000</span></div>
+    </div>
+    <div class="info-card">
+      <div class="manager-card-title">Менеджери супроводу</div>
+      <div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M10 4v16"/></svg><span>Даних немає</span></div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="transaction-header"><div class="transaction-title">Остання транзакція</div><button class="btn-outline">Усі транзакції</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Дата ⇅</th><th>картка / Тримач ⇅</th><th>Ресурс/послуга ⇅</th><th>АЗК ⇅</th><th>Е-чек, tax.gov.ua ⇅</th><th>Об'єм ⇅</th><th style="text-align:right">Сума</th></tr></thead><tbody><tr>
+      <td>29.03.2026<br><span style="color:var(--wog-text-light);font-size:12px;">14:26</span></td><td>7899 9900 0000 0035</td><td>А-95</td><td>Одеська філія АЗС "Корсунці"</td><td><div>999981778</div><a class="e-check-link">Перегляд Е-Чеків</a></td><td>10.00</td><td>619.90</td>
+    </tr></tbody></table></div>
+  </div>
+  <div class="quick-title">Швидкі дії</div>
+  <div class="quick-grid">
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg><span>Активація карток</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg><span>Поповнення рахунку</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="8 12 11 15 16 9"/></svg><span>Сформувати звіт</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg><span>Відео-фіксація</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg><span>Рахунки-фактури</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Конвертер</span></a>
+    <a class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg><span>Залишки</span></a>
+  </div>
+</main>
+</div>
+
+<!-- ═══════════ PAGE 2: CREDIT LIMIT ═══════════ -->
+<div id="page-credit-limit" class="page">
+<div class="breadcrumbs"><a onclick="showPage('dashboard')">Головна</a> / <a onclick="showPage('dashboard')">Рахунки</a> / <span class="current">Кредитний ліміт</span></div>
+<div class="tabs">
+  <div class="tab active">Загальна інформація</div>
+  <a class="tab" href="https://web.edilo.com.ua/e-invoicing" target="_blank">Графік платежів</a>
+</div>
+<div class="account-info-bar">
+  <div class="account-info-item"><div class="label">Номер рахунку</div><div class="value">ID 221 976 053</div></div>
+  <div class="account-info-item"><div class="label">Статус</div><div class="value">Активний</div></div>
+  <div class="account-info-item"><div class="label">Тип</div><div class="value">Кредитний ліміт eDilo</div></div>
+</div>
+
+<!-- Financing Terms Card (screenshot 3 style) -->
+<div class="financing-card">
+  <div class="financing-card-title">Умови відтермінування</div>
+  <div class="financing-row">
+    <div class="financing-row-left"><div class="financing-icon blue">%</div><div class="financing-row-label">Ставка</div></div>
+    <div class="financing-row-value">0,1% / день</div>
+  </div>
+  <div class="financing-row">
+    <div class="financing-row-left"><div class="financing-icon orange">📅</div><div class="financing-row-label">Сплата відсотків</div></div>
+    <div class="financing-row-value">щомісячно</div>
+  </div>
+  <div class="financing-row">
+    <div class="financing-row-left"><div class="financing-icon green-i">✓</div><div class="financing-row-label">Повернення тіла</div></div>
+    <div class="financing-row-value">до 90 днів</div>
+  </div>
+</div>
+
+<div class="balance-table-section">
+  <div class="balance-table-header">
+    <div class="balance-table-title">Баланс кредитного ліміту</div>
+    <div class="dropdown-wrap">
+      <button class="dropdown-btn" id="manageLimitBtn" onclick="toggleDropdown()">Керування лімітом <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="dropdown-menu" id="manageLimitMenu"><a onclick="showPage('transfer'); closeDropdown();">Переказ на рахунок</a></div>
+    </div>
+  </div>
+  <table><thead><tr><th>Назва</th><th style="text-align:right">Баланс</th></tr></thead>
+  <tbody>
+    <tr><td>Доступний кредитний ліміт</td><td style="text-align:right;font-weight:400;">400 000.00 грн</td></tr>
+    <tr><td>Використаний кредитний ліміт</td><td style="text-align:right;font-weight:400;">100 000.00 грн</td></tr>
+  </tbody></table>
+</div>
+</div>
+
+<!-- ═══════════ PAGE 3: TRANSFER ═══════════ -->
+<div id="page-transfer" class="page">
+<div class="breadcrumbs"><a onclick="showPage('dashboard')">Головна</a> / <span class="current">Поповнення рахунку</span></div>
+<div class="tabs" style="margin-bottom:0;">
+  <div class="tab">Банківська картка</div>
+  <div class="tab">IBAN переказ</div>
+  <div class="tab active" onclick="showTransferTab('transfer')">Переказ між рахунками</div>
+  <div class="tab" onclick="showTransferTab('invoices')">Рахунки фактури</div>
+  <div class="tab">Історія поповнень</div>
+</div>
+
+<!-- TAB: Переказ між рахунками -->
+<div id="tab-transfer">
+<div class="transfer-section">
+  <div class="transfer-form-card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Рахунок до списання</label>
+        <select class="form-select" id="selectAccount"><option value="">Оберіть рахунок:</option><option value="limit">Лімітний (грн)</option><option value="credit">Кредитний ліміт</option></select>
+      </div>
+      <div class="form-group">
+        <label>Ресурс</label>
+        <select class="form-select" id="selectResource"><option value="">Оберіть ресурс:</option></select>
+      </div>
+      <div class="form-group">
+        <label>Рахунок до зарахування</label>
+        <select class="form-select" id="selectTarget"><option value="">Оберіть рахунок:</option></select>
+      </div>
+    </div>
+    <div class="form-group" style="max-width:280px;margin-bottom:8px;">
+      <label>Сума(грн.)</label>
+      <input type="text" class="form-input" id="amountInput" placeholder="грн">
+    </div>
+    <div class="balance-hint" id="balanceHint" style="display:none;"></div>
+
+    <!-- Conditional financing terms -->
+    <div class="financing-terms-inline" id="transferFinancingTerms">
+      <div class="fti-title">Умови відтермінування eDilo</div>
+      <div class="fti-grid">
+        <div class="fti-item"><div class="ft-label">Ставка</div><div class="ft-value">0,1% / день</div></div>
+        <div class="fti-item"><div class="ft-label">Сплата відсотків</div><div class="ft-value">кожні 30 днів</div></div>
+        <div class="fti-item"><div class="ft-label">Повернення тіла</div><div class="ft-value">до 90 днів</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;"><button class="btn-green" onclick="submitTransfer()">Переказати</button></div>
+  </div>
+</div>
+<div class="transfer-footer">
+  <div class="transfer-footer-links">
+    <a href="#">Умови та політики поповнення ⓘ</a>
+    <a href="#">Інструкція для поповнення через розрахунковий рахунок 📄</a>
+  </div>
+  <div class="payment-icons">
+    <div class="payment-icon" style="color:#1a1f71;font-style:italic;font-weight:900;">PCI</div>
+    <div class="payment-icon" style="color:#eb001b;font-size:18px;">●<span style="color:#f79e1b;margin-left:-6px;">●</span></div>
+    <div class="payment-icon" style="color:#1a1f71;font-weight:900;letter-spacing:1px;">VISA</div>
+  </div>
+</div>
+</div>
+
+<!-- TAB: Рахунки фактури -->
+<div id="tab-invoices" style="display:none;">
+<div class="invoices-section">
+  <div class="invoices-card">
+    <div class="invoices-header"><button class="btn-outline" onclick="openInvoiceModal()">Створити рахунок-фактуру</button></div>
+    <table>
+      <thead><tr><th>Дата ⇅</th><th>Номер ⇅</th><th>Організація ⇅</th><th>Договір ⇅</th><th>Сума ⇅</th><th>Завантажити</th></tr></thead>
+      <tbody>
+        <tr><td>29.03.2026 00:05</td><td>99 999</td><td>Петрол Партнер, ТОВ</td><td>21.07.2025</td><td style="font-weight:400;">500.00</td><td style="text-align:center;font-weight:400;"><span class="download-icon">⬇</span></td></tr>
+        <tr><td>30.03.2026 00:05</td><td>99 998</td><td>Петрол Партнер, ТОВ</td><td>21.07.2025</td><td style="font-weight:400;">15 000.00</td><td style="text-align:center;font-weight:400;"><span class="download-icon">⬇</span></td></tr>
+      </tbody>
+    </table>
+    <div class="pagination">
+      <span class="page-arrow">‹</span>
+      <span class="page-num">1</span>
+      <span class="page-arrow">›</span>
+      <span class="per-page">10 / сторінці ▾</span>
+    </div>
+  </div>
+</div>
+<div class="transfer-footer">
+  <div class="transfer-footer-links">
+    <a href="#">Умови та політики поповнення ⓘ</a>
+    <a href="#">Інструкція для поповнення через розрахунковий рахунок 📄</a>
+  </div>
+  <div class="payment-icons">
+    <div class="payment-icon" style="color:#1a1f71;font-style:italic;font-weight:900;">PCI</div>
+    <div class="payment-icon" style="color:#eb001b;font-size:18px;">●<span style="color:#f79e1b;margin-left:-6px;">●</span></div>
+    <div class="payment-icon" style="color:#1a1f71;font-weight:900;letter-spacing:1px;">VISA</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Інструкція користувача</a>
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Інструкція API</a>
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Служба підтримки</a>
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Гаряча лінія 0 800 500 613</a>
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Актуальні ціни на пальне</a>
+    <a href="#" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Питання & відповіді</a>
+  </div>
+  <div class="footer-right">
+    <div class="footer-copy">COPYRIGHT ©2026 WOG. ALL RIGHTS RESERVED</div>
+    <div class="lang-switch">Мова сайту: <button class="lang-btn">UKR</button></div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL (transfer) -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('successModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="modal-title">Заявку прийнято!</div>
+    <div class="modal-text">Вашу заявку на відтермінування успішно прийнято. Перейдіть у кабінет eDilo, щоб підтвердити поповнення рахунку.</div>
+    <a href="https://web.edilo.com.ua/e-invoicing" target="_blank" class="modal-btn">Перейти в eDilo</a>
+  </div>
+</div>
+
+<!-- INVOICE CREATE MODAL -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal-box" style="text-align:left;max-width:540px;">
+    <button class="modal-close" onclick="closeModal('invoiceModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-form">
+      <div class="modal-form-title">Створення нового рахунку-фактури</div>
+      <div class="form-group">
+        <label>Договір</label>
+        <select class="form-select" style="border-color:var(--wog-border);"><option>Петрол Партнер, ТОВ</option></select>
+      </div>
+      <div class="form-group">
+        <label>Рахунок</label>
+        <select class="form-select" id="invoiceAccount" style="border-color:var(--wog-green);"><option value="limit">Лімітний (грн)</option><option value="credit">Кредитний ліміт</option></select>
+      </div>
+      <div class="form-group">
+        <label>Спосіб оплати</label>
+        <select class="form-select" id="invoicePayment" style="border-color:var(--wog-border);">
+          <option value="">Оберіть спосіб оплати:</option>
+          <option value="prepay">Передплата</option>
+          <option value="deferred">Відтермінування до 90 днів</option>
+        </select>
+      </div>
+
+      <!-- eDilo terms (shown when deferred selected) -->
+      <div class="edilo-terms" id="invoiceEdiloTerms">
+        <div class="edilo-terms-title">Умови відтермінування eDilo:</div>
+        <div class="edilo-terms-list">
+          Ставка: <strong>0,1% / день</strong><br>
+          Сплата відсотків: <strong>кожні 30 днів</strong><br>
+          Повернення тіла: <strong>до 90 днів</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Сума(грн.)</label>
+        <input type="text" class="form-input" id="invoiceAmount" placeholder="Сума(грн.)">
+      </div>
+      <div class="modal-form-actions">
+        <button class="btn-cancel" onclick="closeModal('invoiceModal')">Скасувати</button>
+        <button class="btn-green" id="invoiceSubmitBtn" onclick="submitInvoice()">Створити</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE SUCCESS MODAL -->
+<div class="modal-overlay" id="invoiceSuccessModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('invoiceSuccessModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="modal-title">Заявку прийнято!</div>
+    <div class="modal-text">Вашу заявку на відтермінування успішно прийнято. Перейдіть у кабінет eDilo, щоб підтвердити поповнення рахунку.</div>
+    <a href="https://web.edilo.com.ua/e-invoicing" target="_blank" class="modal-btn">Перейти в eDilo</a>
+  </div>
+</div>
+
+<script>
+// PAGE NAV
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// TRANSFER TABS
+function showTransferTab(tab) {
+  const tabs = document.querySelectorAll('#page-transfer .tabs .tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  if (tab === 'transfer') {
+    tabs[2].classList.add('active');
+    document.getElementById('tab-transfer').style.display = '';
+    document.getElementById('tab-invoices').style.display = 'none';
+  } else {
+    tabs[3].classList.add('active');
+    document.getElementById('tab-transfer').style.display = 'none';
+    document.getElementById('tab-invoices').style.display = '';
+  }
+}
+
+// DROPDOWN
+function toggleDropdown() {
+  document.getElementById('manageLimitBtn').classList.toggle('open');
+  document.getElementById('manageLimitMenu').classList.toggle('open');
+}
+function closeDropdown() {
+  document.getElementById('manageLimitBtn').classList.remove('open');
+  document.getElementById('manageLimitMenu').classList.remove('open');
+}
+document.addEventListener('click', e => { if (!e.target.closest('.dropdown-wrap')) closeDropdown(); });
+
+// TRANSFER FORM
+const selAcc = document.getElementById('selectAccount');
+const selRes = document.getElementById('selectResource');
+const selTgt = document.getElementById('selectTarget');
+const balHint = document.getElementById('balanceHint');
+const ftTerms = document.getElementById('transferFinancingTerms');
+
+selAcc.addEventListener('change', function() {
+  selRes.innerHTML = '<option value="">Оберіть ресурс:</option>';
+  selTgt.innerHTML = '<option value="">Оберіть рахунок:</option>';
+  balHint.style.display = 'none';
+  ftTerms.classList.remove('visible');
+  if (this.value === 'credit') {
+    selRes.innerHTML += '<option value="avail">Доступний ліміт (400,000грн.)</option>';
+    ftTerms.classList.add('visible');
+  } else if (this.value === 'limit') {
+    selRes.innerHTML += '<option value="avail">Доступний ліміт</option>';
+  }
+});
+
+selRes.addEventListener('change', function() {
+  selTgt.innerHTML = '<option value="">Оберіть рахунок:</option>';
+  if (this.value) {
+    selTgt.innerHTML += '<option value="limit_grn">Лімітний (грн)</option>';
+    selTgt.innerHTML += '<option value="limit_l">Лімітний (літри)</option>';
+    selTgt.innerHTML += '<option value="nerozp">Нерозподілені ресурси</option>';
+    selTgt.innerHTML += '<option value="indiv_grn">Індивідуальний (грн)</option>';
+    selTgt.innerHTML += '<option value="indiv_l">Індивідуальний (літри)</option>';
+  }
+  updateHint();
+});
+selTgt.addEventListener('change', updateHint);
+
+function updateHint() {
+  if (selAcc.value === 'credit' && selRes.value) { balHint.textContent = 'Залишок: 400,000.00 (грн)'; balHint.style.display = 'block'; }
+  else if (selAcc.value === 'limit' && selRes.value) { balHint.textContent = 'Залишок: 330.10 (грн)'; balHint.style.display = 'block'; }
+  else { balHint.style.display = 'none'; }
+}
+
+function submitTransfer() {
+  if (!selAcc.value || !selRes.value || !selTgt.value || !document.getElementById('amountInput').value) { alert('Будь ласка, заповніть усі поля.'); return; }
+  document.getElementById('successModal').classList.add('open');
+}
+
+// INVOICE MODAL
+function openInvoiceModal() { document.getElementById('invoiceModal').classList.add('open'); }
+
+const invPayment = document.getElementById('invoicePayment');
+const invTerms = document.getElementById('invoiceEdiloTerms');
+const invSubmitBtn = document.getElementById('invoiceSubmitBtn');
+
+invPayment.addEventListener('change', function() {
+  if (this.value === 'deferred') {
+    invTerms.classList.add('visible');
+    invSubmitBtn.textContent = 'Оплатити рахунок';
+  } else {
+    invTerms.classList.remove('visible');
+    invSubmitBtn.textContent = 'Створити';
+  }
+});
+
+function submitInvoice() {
+  const amount = document.getElementById('invoiceAmount').value;
+  if (!amount) { alert('Будь ласка, введіть суму.'); return; }
+  closeModal('invoiceModal');
+  if (invPayment.value === 'deferred') {
+    document.getElementById('invoiceSuccessModal').classList.add('open');
+  }
+}
+
+// MODALS
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
